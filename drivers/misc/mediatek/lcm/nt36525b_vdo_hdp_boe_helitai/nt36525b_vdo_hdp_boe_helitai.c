@@ -298,13 +298,29 @@ static void lcm_get_params(struct LCM_PARAMS *params)
 	params->dsi.horizontal_active_pixel = FRAME_WIDTH;
 	params->dsi.ssc_disable = 1;
 #ifndef CONFIG_FPGA_EARLY_PORTING
-	params->dsi.PLL_CLOCK = 277;
+	params->dsi.PLL_CLOCK = 306; /* was 277 overclocked to 306*/
 	/* this value must be in MTK suggested table */
 #else
 	params->dsi.pll_div1 = 0;
 	params->dsi.pll_div2 = 0;
 	params->dsi.fbk_div = 0x1;
 #endif
+       /* Added new variable work only if Mtk_High_framerate enable */
+        params->dsi.dfps_enable = 1;
+	params->dsi.dfps_num = 1;	/* 66 Hz only, needs step 3 */
+	params->dsi.dfps_default_fps = 7000;
+	params->dsi.dfps_def_vact_tim_fps = 7000;
+
+	params->dsi.dfps_params[0].level = DFPS_LEVEL0;
+	params->dsi.dfps_params[0].fps = 7000;
+	params->dsi.dfps_params[0].vact_timing_fps = 7000;
+	params->dsi.dfps_params[0].PLL_CLOCK = 306;
+	params->dsi.dfps_params[0].vertical_sync_active = 2;
+	params->dsi.dfps_params[0].vertical_backporch = 8;
+	params->dsi.dfps_params[0].vertical_frontporch = 10;
+	params->dsi.dfps_params[0].horizontal_sync_active = 4;
+	params->dsi.dfps_params[0].horizontal_backporch = 85;
+	params->dsi.dfps_params[0].horizontal_frontporch = 85;
 
 	params->dsi.clk_lp_per_line_enable = 0;
 	params->dsi.esd_check_enable = 1;
