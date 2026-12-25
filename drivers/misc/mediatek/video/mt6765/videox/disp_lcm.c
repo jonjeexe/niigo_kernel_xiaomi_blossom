@@ -2032,7 +2032,7 @@ int disp_lcm_is_dynfps_support(struct disp_lcm_handle *plcm)
 	dfps_enable = lcm_param->dsi.dfps_enable;
 	dfps_num = lcm_param->dsi.dfps_num;
 	if (dfps_enable == 0 ||
-		dfps_num < 2) {
+		dfps_num < 1) {
 		return 0;
 	}
 	/*DynFPS:ToDo*/
